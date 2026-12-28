@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Offer Submission — YourDomain.com</title>
+    <link rel="stylesheet" href="css/styles2.css" />
+    <link rel="stylesheet" href="css/offer.css" />
+  </head>
+  <body class="offer-page">
+    <header class="navbar">
+      <span class="navbar-brand" data-bind="domain">YourDomain.com</span>
+      <a class="back-link" href="index.html" data-i18n="backHome">← Back to domain page</a>
+    </header>
+
+    <div class="pagewrap">
+      <div class="page-header">
+        <h1 class="sitename" data-bind="domain">YourDomain.com</h1>
+        <h4 class="panel-title" data-i18n="panelTitle">OFFER SUBMISSION</h4>
+      </div>
+
+      <div class="mws-panel">
+        <div id="step-area" class="mws-panel-body">
+          <form id="mainform" class="mws-form" novalidate>
+            <div class="row">
+              <div class="field">
+                <label for="firstname" data-i18n="firstName">First Name</label>
+                <input class="form-control" type="text" id="firstname" name="firstname" required />
+              </div>
+              <div class="field">
+                <label for="lastname" data-i18n="lastName">Last Name</label>
+                <input class="form-control" type="text" id="lastname" name="lastname" required />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="company" data-i18n="company">Company Name</label>
+                <input class="form-control" type="text" id="company" name="company" maxlength="100" required />
+              </div>
+              <div class="field">
+                <label for="offer" data-i18n="offer">$ USD</label>
+                <input class="form-control" type="text" inputmode="numeric" id="offer" name="offer" maxlength="9" required />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="email" data-i18n="email">E-mail Address</label>
+                <input class="form-control" type="email" id="email" name="email" required />
+              </div>
+              <div class="field">
+                <label for="phone" data-i18n="phone">Mobile Number</label>
+                <div class="phone-wrap">
+                  <select id="dialcode" class="dial-select" aria-label="Country dial code"></select>
+                  <input class="form-control phone-input" type="tel" id="phone" name="phone" required />
+                </div>
+                <small class="hint" data-i18n="phoneHint">International format, without '+' sign</small>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="notes" data-i18n="intendedUse">Intended Use</label>
+              <input class="form-control" type="text" id="notes" name="notes" minlength="20" maxlength="100" required />
+              <small class="hint" data-i18n="intendedUseHint">20-100 characters</small>
+            </div>
+
+            <div class="payment-box">
+              <p class="payment-label" data-i18n="payment">Payment Method</p>
+              <div class="payment-options">
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="wire" checked />
+                  <span data-i18n="wire">Wire Transfer</span>
+                  <small class="free" data-i18n="free">Free</small>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="escrow.com" />
+                  <span data-i18n="escrow">Escrow.com</span>
+                  <small class="fee" data-i18n="additionalFee">Additional Fee</small>
+                </label>
+              </div>
+              <p id="paymentmethod-warning" class="warning"></p>
+            </div>
+
+            <div class="submit-row">
+              <button type="submit" id="submitBtn" class="btn btn-primary" data-i18n="submit">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="terms_modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 id="modalTitle" data-i18n="confirmTitle">Confirm Offer</h3>
+          <button type="button" class="modal-x" id="modalX" aria-label="Close">×</button>
+        </div>
+        <div class="modal-body">
+          <p id="offerInWords" class="offer-words"></p>
+          <div id="termsContent" class="terms-content"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="agreed_btn" class="btn btn-primary" data-i18n="confirmButton">Confirm Offer</button>
+          <button type="button" id="cancel_btn" class="btn btn-secondary" data-i18n="cancelButton">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/offer.js"></script>
+  </body>
+</html>

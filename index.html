@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>YourDomain.com - Reserved For Strategic Use</title>
+    <link rel="stylesheet" href="css/styles2.css" />
+  </head>
+  <body>
+    <div class="bg"></div>
+    <main class="center-wrap">
+      <section class="card" role="region" aria-label="Reservation notice">
+        <h1 class="brand" data-bind="domain">YourDomain.com</h1>
+        <h2 class="tagline" data-bind="tagline">Reserved For Strategic Use</h2>
+        <p class="note"><em data-bind="note">We're open to qualified inquiries that align with our valuation and usage standards.</em></p>
+
+        <div id="inquiry-button-container" style="grid-column:1/-1; margin-top:2rem;">
+          <a id="inquiryLink"
+             href="https://namex.com/YourDomain.com"
+             class="btn btn-primary"
+             role="button"
+             target="_blank"
+             rel="noopener noreferrer"
+             style="text-decoration:none;" data-i18n="submitInquiry">Submit Inquiry</a>
+        </div>
+
+        <!-- Form inquiry lokal (dipakai saat inquiry.mode = "local") -->
+        <div id="inquiry-form-container" style="grid-column:1/-1; margin-top:2rem; display:none;">
+          <form id="inquiry-form" method="post" action="sub_inq.php">
+            <div class="field">
+              <label for="if-name">Your Name</label>
+              <input class="form-control" type="text" id="if-name" name="name" required placeholder="Your Name" />
+            </div>
+            <div class="field">
+              <label for="if-email">E-mail Address</label>
+              <input class="form-control" type="email" id="if-email" name="email" required placeholder="E-mail Address" />
+            </div>
+            <div class="field">
+              <label for="if-offer">Offer ($ USD)</label>
+              <input class="form-control" type="number" min="1" id="if-offer" name="offer" required placeholder="Offer in USD" />
+            </div>
+            <div class="field">
+              <label for="if-notes">Intended Use</label>
+              <input class="form-control" type="text" id="if-notes" name="intended_use" required minlength="20" maxlength="100" placeholder="Intended Use (min. 20 characters)" />
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Overlay video (perilaku identik: X menutup, video di-pause & di-reset) -->
+    <div id="overlay" style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 120%;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        z-index: 1000;
+    ">
+      <div style="position: relative; text-align: center; margin-left: 0; margin-right: 5vw;">
+        <video id="videoElement" controls playsinline preload="metadata"
+               poster="https://example.com/images/your-promo.jpg"
+               style="width: min(90vw, 240px); aspect-ratio: 6 / 11;
+                      object-fit: cover; background: black; border: 5px solid lightblue;">
+          <source id="videoSource" src="https://example.com/videos/your-promo.mp4" type="video/mp4" />
+        </video>
+
+        <div id="fileName" style="margin-top: 10px; text-align: center; color: aqua;">
+          <div style="
+              font-size: 25px;
+              font-weight: bold;
+              font-style: italic;
+              letter-spacing: 0.5px;
+              text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+              margin-bottom: 20px;
+          " data-bind="video.title">Your Promo Title</div>
+
+          <style>
+            .tiktok-link {
+              display: inline-block;
+              padding: 8px 14px;
+              border: 3px solid currentColor;
+              border-radius: 6px;
+              text-decoration: none;
+              cursor: pointer;
+              font-weight: bold;
+              color: lightblue;
+              transition: all 0.2s ease;
+            }
+            .tiktok-link:hover {
+              color: white;
+              background-color: rgba(173, 216, 230, 0.15);
+              box-shadow: 0 0 12px rgba(173, 216, 230, 0.7);
+              transform: translateY(-2px);
+            }
+          </style>
+
+          <a id="phoneLink"
+             href="tel:+10000000000"
+             style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: yellow; font-size: 18px; font-family: system-ui, sans-serif; font-weight: bold;"
+          >
+            <span data-bind="video.phoneLabel">Comments?</span><br />
+            <span data-bind="video.phone">+1 000-000-0000</span>
+          </a>
+
+          <br /><br />
+
+          <a id="socialLink"
+             href="https://www.tiktok.com/@yourhandle"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="tiktok-link"
+             data-bind="video.socialLabel">More at TikTok ↗</a>
+        </div>
+
+        <button id="closeButton" type="button" aria-label="Close video overlay" style="
+          position: absolute;
+          top: -14px;
+          right: -12px;
+          background-color: red;
+          color: white;
+          border: none;
+          border-radius: 0px;
+          width: 30px;
+          height: 30px;
+          font-size: 20px;
+          cursor: pointer;
+        ">X</button>
+      </div>
+    </div>
+
+    <!-- Panel promo samping (tutup dengan X / Esc, buka lagi via tab kiri) -->
+    <style>
+      #aunties-market-promo { all: initial; color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: #213b25; line-height: normal; text-align: left; direction: ltr; }
+      #aunties-market-promo * { all: revert; box-sizing: border-box; }
+      #aunties-market-promo button, #aunties-market-promo a { -webkit-tap-highlight-color: transparent; }
+      #aunties-market-promo button { font: inherit; cursor: pointer; }
+      #aunties-market-promo [hidden] { display: none !important; }
+      #aunties-market-promo .overlay { position: fixed; z-index: 1000; left: 0; top: 20px; width: 354px; max-width: calc(100vw - 16px); max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #a5ac90 #faf3df; border: 1px solid #d8d8bd; border-left: 0; border-radius: 0 18px 18px 0; background: #fbf5e6; box-shadow: 6px 12px 40px #19331b26; }
+      #aunties-market-promo .intro { padding: 26px 25px 22px; position: relative; }
+      #aunties-market-promo .location { margin: 0 38px 18px 0; font-size: 14px; line-height: 1.45; font-weight: 700; }
+      #aunties-market-promo .location span { display: block; font-weight: 400; }
+      #aunties-market-promo .close { position: absolute; top: 13px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid #d5d7bd; background: transparent; color: #213b25; font-size: 26px; line-height: 1; }
+      #aunties-market-promo .close:hover { background: #e9ead7; }
+      #aunties-market-promo .eyebrow { margin: 0 0 6px; font-size: 15px; line-height: 1.4; }
+      #aunties-market-promo .brand { margin: 0 0 16px; font-family: Georgia, 'Times New Roman', serif; font-size: 38px; font-weight: 500; letter-spacing: -1.5px; line-height: 1.08; }
+      #aunties-market-promo .food { margin: 0 0 12px; font-family: Georgia, 'Times New Roman', serif; font-size: 27px; line-height: 1.15; }
+      #aunties-market-promo .promise { display: inline-block; margin: 0 0 15px; padding: 7px 11px; border: 1px solid #8c9a72; border-radius: 4px; font-size: 15px; font-weight: 800; letter-spacing: 1.5px; }
+      #aunties-market-promo .delivery { margin: 0 0 19px; color: #a94f41; font-size: 25px; font-weight: 800; }
+      #aunties-market-promo .visit { display: block; text-decoration: none; text-align: center; padding: 14px 18px; background: #243f29; border-radius: 7px; color: #fff9e9; font-size: 16px; font-weight: 700; }
+      #aunties-market-promo .visit:hover { background: #365b3d; }
+      #aunties-market-promo .banner { display: block; margin: 0 14px 15px; border-radius: 6px; overflow: hidden; }
+      #aunties-market-promo .banner img { display: block; width: 100%; height: auto; }
+      #aunties-market-promo .reopen { position: fixed; z-index: 1000; left: 0; top: 20px; padding: 14px 18px; border: 0; border-radius: 0 9px 9px 0; background: #243f29; color: #fff9e9; box-shadow: 2px 5px 18px #19331b26; font-size: 16px; }
+      #aunties-market-promo :is(a, button):focus-visible { outline: 3px solid #b64f3b; outline-offset: 3px; }
+      @media (max-width: 480px) { #aunties-market-promo .overlay { top: 10px; max-height: calc(100dvh - 20px); width: 334px; } #aunties-market-promo .intro { padding: 23px 22px 20px; } #aunties-market-promo .brand { font-size: 36px; } }
+    </style>
+    <div id="aunties-market-promo">
+      <aside class="overlay" id="aunties-overlay" aria-label="Promotional recommendation">
+        <div class="intro">
+          <button class="close" type="button" aria-label="Dismiss promotion overlay" title="Close (Esc)">×</button>
+          <p class="location" data-bind-html="sidePromo.location">In Your City, Your Region?<span>This one's for you.</span></p>
+          <p class="eyebrow" data-bind="sidePromo.eyebrow">Discover</p>
+          <h2 class="brand" data-bind="sidePromo.brand">Your Brand</h2>
+          <p class="food" data-bind="sidePromo.food">Your Offer</p>
+          <p data-bind="sidePromo.description">Describe your product or service here.</p>
+          <p data-bind="sidePromo.details">Add a short supporting sentence.</p>
+          <p class="promise" data-bind="sidePromo.promise">YOUR PROMISE</p>
+          <p class="delivery" data-bind="sidePromo.delivery">We Deliver!</p>
+          <a class="visit" id="promoVisit" href="https://yourbrand.com" target="_blank" rel="noopener noreferrer" data-bind="sidePromo.ctaLabel">Visit Your Brand</a>
+        </div>
+        <a class="banner" id="promoBanner" href="https://yourbrand.com" target="_blank" rel="noopener noreferrer" aria-label="Visit Your Brand">
+          <img id="promoBannerImg" src="https://example.com/images/your-banner.jpg" alt="Your promotional banner" width="800" height="1400" />
+        </a>
+      </aside>
+      <button class="reopen" type="button" aria-controls="aunties-overlay" aria-expanded="false" hidden data-bind="sidePromo.reopenLabel">Your Brand</button>
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/site.js"></script>
+    <script defer src="js/tracker.js"></script>
+  </body>
+</html>
