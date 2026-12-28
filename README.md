@@ -5,7 +5,7 @@ Paket lengkap untuk **menjual domain**:
 - `index.html` — replika tampilan & perilaku gapmedia.com (kartu *Reserved For Strategic Use*, tombol Inquiry, overlay video, panel promo samping, pelacak kunjungan)
 - `offer.html` — halaman **Offer Submission** ala Namex: form penawaran, pilihan Wire/Escrow, modal konfirmasi jumlah + syarat & ketentuan, dan verifikasi kode 4 digit
 - **Bahasa Indonesia & Inggris** (`js/config.js` → `lang: "id"` atau `"en"`)
-- `sub_inq.php` — memproses penawaran, menyimpan ke `inquiries.log`, notifikasi email, dan verifikasi kode
+- `sub_inq.php` — memproses penawaran, menyimpan ke `inquiries.log`, notifikasi email, dan verifikasi kode (hanya untuk hosting PHP; **tidak di-upload ke GitHub Pages**)
 
 > Video, promo, nomor telepon, akun TikTok, dan endpoint analitik milik pemilik gapmedia.com **tidak disalin** — semua diganti placeholder milik bos.
 
@@ -50,6 +50,13 @@ domain-for-sale/
    php -S localhost:8000 -t "D:\Data_Pribadi\Documents\Default Project\domain-for-sale"
    ```
    Buka `http://localhost:8000/index.html` lalu klik **Kirim Penawaran**.
+
+## Deploy ke GitHub Pages (aktif: `jual.nntoday.studio`)
+
+- Repo: `https://github.com/fernandoalbert/jual-nntoday-studio` (public, branch `main` / root)
+- File `CNAME` berisi `jual.nntoday.studio`; di name.com DNS ada record `CNAME jual.nntoday.studio → fernandoalbert.github.io` (TTL 300). Record A/MX/TXT `nntoday.studio` tidak diubah.
+- Karena GitHub Pages **tidak menjalankan PHP**, `js/config.js` memakai `inquiry.endpoint: ""` dan `inquiry.mailto` → penawaran dikirim lewat aplikasi e-mail pembeli. `sub_inq.php` tetap disimpan lokal untuk hosting PHP mandiri.
+- Sertifikat HTTPS untuk custom domain diprovision otomatis oleh GitHub setelah pengecekan DNS selesai (bisa beberapa menit sampai ±1 jam); centang **Enforce HTTPS** di Settings → Pages setelah tersedia.
 
 ## Keamanan & rekomendasi
 
